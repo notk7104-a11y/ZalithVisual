@@ -23,12 +23,12 @@ jobs:
           gradle-version: '8.8'
 
       - name: Extract ZIP
-        run: |
-          unzip -o ZalithVisuals-1.20.6-GitHub-build.zip
+        run: unzip -o ZalithVisuals-1.20.6-GitHub-build.zip
 
       - name: Build mod
         run: |
           cd ZalithVisuals-1.20.6
+          sed -i 's/getArmor()\.get(/getArmorStack(/g' src/main/java/dev/zalithvisuals/HudRenderer.java
           gradle --no-daemon clean build
 
       - uses: actions/upload-artifact@v4
