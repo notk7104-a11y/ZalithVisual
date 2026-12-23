@@ -1,0 +1,31 @@
+name: Build Zalith Visuals
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Extract ZIP
+        run: |
+          unzip -o ZalithVisuals-1.20.6-GitHub-build.zip
+
+      - name: Build mod
+        run: |
+          cd ZalithVisuals-1.20.6
+          gradle --no-daemon clean build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZalithVisuals-JAR
+          path: ZalithVisuals-1.20.6/build/libs/*.jar
